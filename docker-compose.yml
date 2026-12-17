@@ -36,6 +36,8 @@ services:
       DATABASE_URL: postgresql://pgstore:pgstore-dev@db:5432/pgstore
       HOST: 0.0.0.0
       PORT: 8000
+      # Serve the LCARS-themed UI from "/" instead of the default index.html
+      INDEX_HTML: /app/lcars.html
       # MAX_UPLOAD_BYTES: 52428800   # default 50 MiB; whole body is buffered before the INSERT
       # CORS_ORIGINS: ""             # only needed if a separate frontend calls the API
     ports:

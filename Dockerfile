@@ -11,8 +11,9 @@ COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip install ".[api]"
 
-# index.html is served from "/" by the app; it is not part of the installed package.
-COPY index.html /app/index.html
+# The HTML UIs are served from "/" by the app; they are not part of the installed package.
+# index.html = default UI, lcars.html = LCARS-themed UI (selected via INDEX_HTML, e.g. in docker-compose.yml).
+COPY index.html lcars.html /app/
 
 ENV INDEX_HTML=/app/index.html \
     HOST=0.0.0.0 \
